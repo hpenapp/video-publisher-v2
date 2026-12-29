@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidad — Video Publisher</title>
+  <style>
+    :root { color-scheme: light dark; --fondo: #fafafa; --texto: #1c1c1e; --enlace: #0b57d0; }
+    @media (prefers-color-scheme: dark) { :root { --fondo: #121214; --texto: #e6e6e9; --enlace: #8ab4f8; } }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 1rem/1.6 system-ui, sans-serif; }
+    main, footer { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem; overflow-wrap: break-word; }
+    h1, h2 { line-height: 1.25; }
+    a { color: var(--enlace); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Política de privacidad de Video Publisher</h1>
+    <p>Última actualización: diciembre de 2026.</p>
+
+    <h2>Alcance</h2>
+    <p>Video Publisher es una aplicación personal y local. No está disponible para el público ni permite el registro de terceros; solo la usa su titular con sus propias cuentas y contenidos.</p>
+
+    <h2>Permisos y datos de Google y YouTube</h2>
+    <p>La aplicación solicita estos permisos:</p>
+    <ul>
+      <li><code>youtube.upload</code>: subir videos propios y gestionar sus metadatos y miniaturas.</li>
+      <li><code>youtube.readonly</code>: leer los datos y estadísticas básicas del canal autorizado.</li>
+    </ul>
+    <p>Los datos obtenidos con estos permisos se usan exclusivamente para esos fines.</p>
+
+    <h2>Almacenamiento local</h2>
+    <p>Los metadatos, el historial y los tokens OAuth permanecen exclusivamente en el equipo local del titular (base de datos SQLite y variables de entorno locales). No existe un servidor propio que recopile o almacene datos.</p>
+
+    <h2>Uso y no cesión de datos</h2>
+    <p>Los datos no se venden ni se comparten con terceros. Los videos y sus metadatos propios se envían únicamente a las plataformas donde el titular decide publicarlos (YouTube, Facebook y, mediante Zernio, Instagram y TikTok). Los datos obtenidos de las API de Google no se envían a Meta ni a Zernio.</p>
+    <p>El uso y la transferencia de la información recibida de las API de Google cumplen con la <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, incluidos los requisitos de <em>Limited Use</em> (Uso limitado).</p>
+    <p>Al usar las funciones de YouTube también se aplican las <a href="https://www.youtube.com/t/terms">Condiciones del Servicio de YouTube</a> y la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>.</p>
+
+    <h2>Retención y eliminación de datos</h2>
+    <p>Los datos se conservan únicamente en el equipo local del titular y solo mientras este mantenga los archivos locales. Pueden eliminarse de forma inmediata borrando la carpeta de datos local (<code>data/</code>) el archivo de variables de entorno (<code>.env</code>) y las variables de entorno del sistema donde se hayan guardado credenciales.</p>
+    <p>Además, el titular puede revocar el acceso de la aplicación en cualquier momento desde <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</p>
+
+    <h2>Contacto</h2>
+    <p>Las consultas sobre la aplicación pueden canalizarse mediante la sección de incidencias (<em>Issues</em>) del repositorio público en GitHub o el correo de asistencia que se muestra en la pantalla de consentimiento OAuth de Google.</p>
+  </main>
+  <footer>
+    <p><a href="./index.html">Volver al inicio</a></p>
+  </footer>
+</body>
+</html>

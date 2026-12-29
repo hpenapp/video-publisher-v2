@@ -1,0 +1,248 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "tailwindcss";
+
+@theme inline {
+  --breakpoint-xl: 75rem;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-elevada: var(--elevada);
+  --color-borde: var(--borde);
+  --color-control: var(--control);
+  --color-texto: var(--texto);
+  --color-secundario: var(--secundario);
+  --color-acento: var(--acento);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-borrador: var(--borrador);
+  --color-aprobado: var(--aprobado);
+  --color-programado: var(--programado);
+  --color-publicado: var(--publicado);
+  --color-atencion: var(--atencion);
+  --color-problema: var(--problema);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  /* Salida rápida y decidida: sustituye a la curva suave de Tailwind. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  --fondo: #f7f7f8;
+  --superficie: #ffffff;
+  --elevada: #ffffff;
+  --borde: #e2e3e7;
+  /* Borde de campos: 3:1 contra la superficie (WCAG 1.4.11). */
+  --control: #858894;
+  --texto: #17181c;
+  --secundario: #5b5e68;
+  --acento: #4f46e5;
+  --sobre-acento: #ffffff;
+  --borrador: #5b5e68;
+  --aprobado: #1d4ed8;
+  --programado: #6d28d9;
+  --publicado: #15703a;
+  --atencion: #92500a;
+  --problema: #b42318;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fondo: #0b0c0f;
+    --superficie: #14161a;
+    --elevada: #1b1e24;
+    --borde: #2a2e37;
+    --control: #666c79;
+    --texto: #eceef2;
+    --secundario: #9ba1ad;
+    --acento: #8b93ff;
+    --sobre-acento: #0b0c0f;
+    --borrador: #9ba1ad;
+    --aprobado: #7cb0ff;
+    --programado: #b79cff;
+    --publicado: #5fd38a;
+    --atencion: #f0b35a;
+    --problema: #ff8f85;
+    color-scheme: dark;
+  }
+}
+
+:root[data-tema="oscuro"] {
+  --fondo: #0b0c0f;
+  --superficie: #14161a;
+  --elevada: #1b1e24;
+  --borde: #2a2e37;
+  --control: #666c79;
+  --texto: #eceef2;
+  --secundario: #9ba1ad;
+  --acento: #8b93ff;
+  --sobre-acento: #0b0c0f;
+  --borrador: #9ba1ad;
+  --aprobado: #7cb0ff;
+  --programado: #b79cff;
+  --publicado: #5fd38a;
+  --atencion: #f0b35a;
+  --problema: #ff8f85;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* En pantallas táctiles, el destello gris del navegador se cambia por una respuesta propia. */
+@media (pointer: coarse) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(a[href], button:enabled, summary, [role^="menuitem"]):active {
+    filter: brightness(0.9);
+  }
+}
+
+/* El texto de un control no se selecciona al mantener pulsado; el contenido sí. */
+button,
+summary,
+[role^="menuitem"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/*
+ * Las barras fijas no tapan el control enfocado (acciones del Estudio y, en móvil, navegación).
+ * Es margen de cada control y no `scroll-padding`: eso desplazaba la página al enfocar un botón
+ * de la propia barra.
+ */
+#contenido :is(input, textarea, select, summary, button, a[href]):not([aria-label="Acciones"] *) {
+  scroll-margin-bottom: calc(8rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 48rem) {
+  #contenido :is(input, textarea, select, summary, button, a[href]):not([aria-label="Acciones"] *) {
+    scroll-margin-bottom: 4.5rem;
+  }
+}
+
+button,
+a[href],
+summary,
+label[for],
+select {
+  touch-action: manipulation;
+}
+
+button:not(:disabled, [aria-disabled="true"]),
+summary,
+select:not(:disabled) {
+  cursor: pointer;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--acento) 30%, transparent);
+}
+
+/* Todo cabe en el ancho: nada de desplazamiento horizontal de la página. */
+#raiz {
+  min-height: 100dvh;
+  max-width: 100vw;
+  /* Teléfono apaisado: la muesca no tapa el contenido (`viewport-fit=cover`). */
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+/*
+ * Entradas (nada anima la salida: cerrar es inmediato). Son transiciones con `@starting-style`,
+ * no fotogramas clave: se pueden interrumpir y retoman desde donde van.
+ * `scale` y `translate` son propiedades aparte de `transform`: no pisan el centrado del diálogo.
+ */
+.aparecer,
+.entrar-dialogo,
+.entrar-flotante,
+.entrar-aviso {
+  transition:
+    opacity 150ms var(--ease-out),
+    scale 150ms var(--ease-out),
+    translate 200ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.entrar-dialogo {
+  transition-duration: 200ms;
+
+  @starting-style {
+    scale: 0.97;
+  }
+}
+
+/* Menús y paneles crecen desde el botón que los abre. */
+.entrar-flotante {
+  transform-origin: var(
+    --radix-popover-content-transform-origin,
+    var(--radix-dropdown-menu-content-transform-origin, center)
+  );
+
+  @starting-style {
+    scale: 0.97;
+  }
+}
+
+.entrar-aviso {
+  @starting-style {
+    translate: 0 0.5rem;
+  }
+}
+
+/*
+ * Movimiento reducido: sin desplazamientos ni escalas; quedan los fundidos cortos, que ayudan a
+ * entender qué apareció. Deben ganar a las utilidades de Tailwind: de ahí !important.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: debe ganar a las utilidades de Tailwind */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: debe ganar a las utilidades de Tailwind */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: debe ganar a las utilidades de Tailwind */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: debe ganar a las utilidades de Tailwind */
+    scroll-behavior: auto !important;
+  }
+
+  .aparecer,
+  .entrar-dialogo,
+  .entrar-flotante,
+  .entrar-aviso {
+    /* biome-ignore lint/complexity/noImportantStyles: el fundido se conserva */
+    transition-property: opacity !important;
+    /* biome-ignore lint/complexity/noImportantStyles: el fundido se conserva */
+    transition-duration: 150ms !important;
+  }
+
+  /* El indicador de carga sigue girando: detenido parecería que la app se colgó. */
+  .animate-spin {
+    /* biome-ignore lint/complexity/noImportantStyles: debe ganar a la regla general */
+    animation-duration: 1.5s !important;
+    /* biome-ignore lint/complexity/noImportantStyles: debe ganar a la regla general */
+    animation-iteration-count: infinite !important;
+  }
+}
